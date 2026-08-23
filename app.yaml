@@ -1,0 +1,6 @@
+name: Essenz Ignis TLUD Gasifier
+description: Essenz Ignis stove monitoring and fan control
+ports:
+- 8080
+bricks: []
+icon: 🔥

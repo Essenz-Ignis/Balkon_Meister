@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ESSENZ IGNIS</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <div>
+    <div class="eyebrow">TLUD GASIFIER STOVE</div>
+    <h1>ESSENZ IGNIS</h1>
+    <div class="subtitle">Live combustion & fuel monitoring</div>
+  </div>
+  <div id="bridge" class="status-pill offline">MCU OFFLINE</div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-main">
+    <span class="label">FUEL REMAINING</span>
+    <div id="weight" class="big">—</div>
+    <span class="unit">kg</span>
+    <div class="fuelbar"><div id="fuelbar"></div></div>
+    <div class="small">Consumed: <b id="consumed">—</b> kg · Rate: <b id="rate">—</b> kg/min</div>
+  </div>
+  <div class="hero-side">
+    <div class="event" id="event">IDLE</div>
+    <button onclick="eventAction('start')">START BURN</button>
+    <button class="secondary" onclick="eventAction('end')">END BURN</button>
+  </div>
+</section>
+
+<section class="grid">
+  <article class="card tc"><h2>THERMOCOUPLES</h2>
+    <div class="tc-grid">
+      <div><span>TC1</span><strong id="tc1">—</strong><em id="f1"></em></div>
+      <div><span>TC2</span><strong id="tc2">—</strong><em id="f2"></em></div>
+      <div><span>TC3</span><strong id="tc3">—</strong><em id="f3"></em></div>
+      <div><span>TC4</span><strong id="tc4">—</strong><em id="f4"></em></div>
+    </div>
+  </article>
+
+  <article class="card"><h2>FAN</h2>
+    <div class="metric"><strong id="rpm">—</strong><span>RPM</span></div>
+    <div class="metric"><strong id="pwm">0</strong><span>% PWM</span></div>
+    <input id="fan" type="range" min="0" max="100" value="0" oninput="setPWM(this.value)">
+  </article>
+
+  <article class="card"><h2>MQ-7</h2>
+    <div class="metric"><strong id="mq7">—</strong><span>V at sensor estimate</span></div>
+    <p class="note">Voltage only — not calibrated CO concentration.</p>
+  </article>
+
+  <article class="card controls"><h2>FUEL REFERENCE</h2>
+    <div class="input-row">
+      <input id="fuelInput" type="number" step="0.001" min="0" placeholder="kg">
+      <button onclick="setFuel()">SET</button>
+    </div>
+    <button class="secondary wide" onclick="setFuelFromScale()">USE CURRENT LOAD CELL</button>
+    <button class="secondary wide" onclick="addFuel()">ADD FUEL</button>
+  </article>
+</section>
+
+<section class="card chart-card">
+  <div class="chart-head"><h2>LIVE TEMPERATURE TREND</h2><span id="age">—</span></div>
+  <canvas id="chart"></canvas>
+</section>
+</main>
+
+<script src="/dashboard.js"></script>
+</body>
+</html>
