@@ -1,0 +1,12 @@
+profiles:
+  default:
+    fqbn: 
+    platforms:
+      - platform: arduino:zephyr
+    libraries:
+      - HX711 Arduino Library (0.7.5)
+      - Adafruit MAX31856 library (1.2.8)
+      - Adafruit BusIO (1.17.4)
+      - dependency: Arduino_RPClite (0.2.1)
+
+default_profile: default
